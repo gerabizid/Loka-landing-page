@@ -41,11 +41,37 @@
       background-color: #f7f7f7;
       color: #111111;
     }
+
+    /* Pattern dot halus untuk background terang */
+    .bg-dot-light {
+      background-image: radial-gradient(#d4d4d4 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+    }
+
+    /* Pattern dot halus untuk kartu/section gelap */
+    .bg-dot-dark {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.1px, transparent 1.1px);
+      background-size: 20px 20px;
+    }
+
+    /* Animasi mengambang halus untuk mockup HP */
+    @keyframes floatSoft {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .animate-float {
+      animation: floatSoft 5.5s ease-in-out infinite;
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-[#FF621E]/20 selection:text-[#111111]">
+<body class="antialiased selection:bg-[#FF621E]/20 selection:text-[#111111] bg-dot-light">
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-[#F7F7F7]/90 backdrop-blur-md border-b border-[#E5E5E5]">
+  <header class="sticky top-0 z-40 bg-[#F7F7F7]/85 backdrop-blur-md border-b border-[#E5E5E5]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-2.5 shrink-0">
         <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-label="LOKA">
@@ -74,7 +100,7 @@
         </a>
         <a
           href="https://loka-sage-green.vercel.app"
-          class="inline-flex items-center justify-center px-5 h-10 rounded-full bg-[#FF621E] text-white text-xs font-extrabold hover:opacity-95 transition"
+          class="inline-flex items-center justify-center px-5 h-10 rounded-full bg-[#FF621E] text-white text-xs font-extrabold hover:opacity-95 transition shadow-sm"
         >
           Buka Aplikasi
         </a>
@@ -84,137 +110,152 @@
 
   <!-- Hero Section -->
   <main id="top">
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-20 md:pb-24">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <!-- Left Copy -->
-        <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E5E5] text-xs font-bold text-[#111111]">
-            <span class="w-2 h-2 rounded-full bg-[#FF621E]"></span>
-            Platform Kerja Fleksibel Indonesia
-          </div>
+    <section class="relative overflow-hidden">
+      <!-- Glow halus di belakang mockup -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-24 right-[-120px] w-[420px] h-[420px] rounded-full bg-[#FF621E]/15 blur-3xl"
+      ></div>
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute bottom-0 left-[-100px] w-[320px] h-[320px] rounded-full bg-[#111111]/5 blur-3xl"
+      ></div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-[#111111]">
-            Cari kerja cepat,<br />
-            <span class="text-[#FF621E]">pembayaran jelas.</span>
-          </h1>
-
-          <p class="text-base sm:text-lg text-[#525252] max-w-xl leading-relaxed">
-            LOKA menghubungkan <strong>Pencari Kerja</strong> dan <strong>Mitra Bisnis</strong> dalam satu aplikasi—dengan dana terkunci yang aman, bukti kerja terverifikasi, dan pencairan transparan.
-          </p>
-
-          <div class="flex flex-col sm:flex-row gap-3 pt-2">
-            <a
-              href="https://loka-sage-green.vercel.app"
-              class="inline-flex items-center justify-center gap-2 h-13 px-7 py-3.5 rounded-full bg-[#FF621E] text-white text-sm font-extrabold hover:opacity-95 transition"
-            >
-              Mulai di LOKA Sekarang
-              <span aria-hidden="true">→</span>
-            </a>
-            <a
-              href="#cara-kerja"
-              class="inline-flex items-center justify-center h-13 px-7 py-3.5 rounded-full bg-white border border-[#E5E5E5] text-[#111111] text-sm font-bold hover:border-[#111111] transition"
-            >
-              Lihat Cara Kerja
-            </a>
-          </div>
-
-          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#E5E5E5] max-w-md tabular-nums">
-            <div>
-              <div class="text-2xl font-extrabold text-[#111111]">5 Kerja</div>
-              <div class="text-xs text-[#737373]">Target harian</div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 md:pt-20 md:pb-24">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E5E5] text-xs font-bold text-[#111111] shadow-xs">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF621E] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#FF621E]"></span>
+              </span>
+              Platform Kerja Fleksibel Indonesia
             </div>
-            <div>
-              <div class="text-2xl font-extrabold text-[#FF621E]">Rp 500</div>
-              <div class="text-xs text-[#737373]">Min. deposit Mitra</div>
-            </div>
-            <div>
-              <div class="text-2xl font-extrabold text-[#111111]">Rp 10rb</div>
-              <div class="text-xs text-[#737373]">Min. withdraw</div>
-            </div>
-          </div>
-        </div>
 
-        <!-- Right Phone Mockup -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="w-full max-w-[330px] bg-[#111111] rounded-[2.6rem] p-3 border border-[#262626] shadow-2xl">
-            <div class="bg-[#F7F7F7] rounded-[2rem] overflow-hidden">
-              <!-- Status bar -->
-              <div class="px-5 pt-4 pb-2 flex items-center justify-between text-[11px] font-bold text-[#111111]">
-                <span>09:41</span>
-                <span class="w-16 h-4 bg-[#111111] rounded-full"></span>
-                <span>5G</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-[#111111]">
+              Cari kerja cepat,<br />
+              <span class="text-[#FF621E]">pembayaran jelas.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#525252] max-w-xl leading-relaxed">
+              LOKA menghubungkan <strong>Pencari Kerja</strong> dan <strong>Mitra Bisnis</strong> dalam satu aplikasi—dengan dana terkunci yang aman, bukti kerja terverifikasi, dan pencairan transparan.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a
+                href="https://loka-sage-green.vercel.app"
+                class="inline-flex items-center justify-center gap-2 h-13 px-7 py-3.5 rounded-full bg-[#FF621E] text-white text-sm font-extrabold hover:opacity-95 hover:-translate-y-0.5 transition shadow-md shadow-[#FF621E]/25"
+              >
+                Mulai di LOKA Sekarang
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#cara-kerja"
+                class="inline-flex items-center justify-center h-13 px-7 py-3.5 rounded-full bg-white border border-[#E5E5E5] text-[#111111] text-sm font-bold hover:border-[#111111] transition"
+              >
+                Lihat Cara Kerja
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#E5E5E5] max-w-md tabular-nums">
+              <div>
+                <div class="text-2xl font-extrabold text-[#111111]">5 Kerja</div>
+                <div class="text-xs text-[#737373]">Target harian</div>
               </div>
-
-              <!-- App Header -->
-              <div class="px-4 py-2 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
-                    <path d="M10 16l13 10V16l13 10 18-10v32L36 38v10L23 38 10 48z" fill="#FF621E" />
-                  </svg>
-                  <div class="leading-tight">
-                    <div class="text-[9px] text-[#737373] font-semibold">Kerja di sekitar</div>
-                    <div class="text-[11px] font-extrabold text-[#111111]">Jakarta Selatan</div>
-                  </div>
-                </div>
-                <span class="w-7 h-7 rounded-full bg-white border border-[#E5E5E5] flex items-center justify-center text-xs">
-                  🔔
-                </span>
+              <div>
+                <div class="text-2xl font-extrabold text-[#FF621E]">Rp 500</div>
+                <div class="text-xs text-[#737373]">Min. deposit Mitra</div>
               </div>
+              <div>
+                <div class="text-2xl font-extrabold text-[#111111]">Rp 10rb</div>
+                <div class="text-xs text-[#737373]">Min. withdraw</div>
+              </div>
+            </div>
+          </div>
 
-              <div class="px-4 pb-5 space-y-3">
-                <div>
-                  <div class="text-xl font-extrabold leading-tight">
-                    Ambil kerja,<br /><span class="text-[#FF621E]">cuan cepat.</span>
-                  </div>
+          <!-- Right Phone Mockup -->
+          <div class="lg:col-span-5 flex justify-center relative">
+            <div class="animate-float w-full max-w-[330px] bg-[#111111] rounded-[2.6rem] p-3 border border-[#262626] shadow-2xl">
+              <div class="bg-[#F7F7F7] rounded-[2rem] overflow-hidden bg-dot-light">
+                <!-- Status bar -->
+                <div class="px-5 pt-4 pb-2 flex items-center justify-between text-[11px] font-bold text-[#111111]">
+                  <span>09:41</span>
+                  <span class="w-16 h-4 bg-[#111111] rounded-full"></span>
+                  <span>5G</span>
                 </div>
 
-                <!-- Hero Job Card -->
-                <div class="bg-[#FF621E] text-white rounded-2xl p-4 space-y-3">
-                  <div class="flex items-center justify-between text-[10px] font-bold">
-                    <span class="bg-[#111111] px-2.5 py-0.5 rounded-full">Mulai 2j lagi</span>
-                    <span class="bg-white/25 px-2 py-0.5 rounded-full">2 slot tersisa</span>
+                <!-- App Header -->
+                <div class="px-4 py-2 flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <svg width="22" height="22" viewBox="0 0 64 64" fill="none">
+                      <path d="M10 16l13 10V16l13 10 18-10v32L36 38v10L23 38 10 48z" fill="#FF621E" />
+                    </svg>
+                    <div class="leading-tight">
+                      <div class="text-[9px] text-[#737373] font-semibold">Kerja di sekitar</div>
+                      <div class="text-[11px] font-extrabold text-[#111111]">Jakarta Selatan</div>
+                    </div>
                   </div>
+                  <span class="w-7 h-7 rounded-full bg-white border border-[#E5E5E5] flex items-center justify-center text-xs shadow-xs">
+                    🔔
+                  </span>
+                </div>
+
+                <div class="px-4 pb-5 space-y-3">
                   <div>
-                    <div class="text-base font-extrabold leading-snug">Prasmanan &amp; Waiter Malam</div>
-                    <div class="text-[11px] text-white/90">Dapur Nusantara SCBD • 1,2 km</div>
+                    <div class="text-xl font-extrabold leading-tight">
+                      Ambil kerja,<br /><span class="text-[#FF621E]">cuan cepat.</span>
+                    </div>
                   </div>
-                  <div class="pt-2 border-t border-dashed border-white/35 flex items-end justify-between">
+
+                  <!-- Hero Job Card -->
+                  <div class="bg-[#FF621E] text-white rounded-2xl p-4 space-y-3 shadow-md shadow-[#FF621E]/25">
+                    <div class="flex items-center justify-between text-[10px] font-bold">
+                      <span class="bg-[#111111] px-2.5 py-0.5 rounded-full">Mulai 2j lagi</span>
+                      <span class="bg-white/25 px-2 py-0.5 rounded-full">2 slot tersisa</span>
+                    </div>
                     <div>
-                      <div class="text-lg font-extrabold tabular-nums">Rp 60.000<span class="text-[10px] font-semibold">/jam</span></div>
-                      <div class="text-[10px] text-white/90">18:00–23:00 • Rp 300.000</div>
+                      <div class="text-base font-extrabold leading-snug">Prasmanan &amp; Waiter Malam</div>
+                      <div class="text-[11px] text-white/90">Dapur Nusantara SCBD • 1,2 km</div>
+                    </div>
+                    <div class="pt-2 border-t border-dashed border-white/35 flex items-end justify-between">
+                      <div>
+                        <div class="text-lg font-extrabold tabular-nums">Rp 60.000<span class="text-[10px] font-semibold">/jam</span></div>
+                        <div class="text-[10px] text-white/90">18:00–23:00 • Rp 300.000</div>
+                      </div>
+                      <a
+                        href="https://loka-sage-green.vercel.app"
+                        class="px-3 py-1.5 rounded-full bg-[#111111] text-white text-[10px] font-extrabold hover:opacity-90 transition"
+                      >
+                        Ambil →
+                      </a>
+                    </div>
+                  </div>
+
+                  <!-- Progress Card -->
+                  <div class="bg-white border border-[#E5E5E5] rounded-2xl p-3 space-y-1.5 shadow-xs">
+                    <div class="flex justify-between text-[10px] font-extrabold">
+                      <span>Target Hari Ini</span>
+                      <span class="text-[#FF621E]">3/5 (60%)</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-[#F7F7F7] border border-[#E5E5E5] overflow-hidden">
+                      <div class="w-[60%] h-full bg-[#FF621E]"></div>
+                    </div>
+                  </div>
+
+                  <!-- Dark Wallet Preview -->
+                  <div class="bg-[#111111] bg-dot-dark text-white rounded-2xl p-3.5 flex items-center justify-between">
+                    <div>
+                      <div class="text-[10px] text-white/60">Saldo Aktif</div>
+                      <div class="text-base font-extrabold tabular-nums">Rp 350.000</div>
                     </div>
                     <a
                       href="https://loka-sage-green.vercel.app"
-                      class="px-3 py-1.5 rounded-full bg-[#111111] text-white text-[10px] font-extrabold"
+                      class="px-3 py-1.5 rounded-full bg-[#FF621E] text-white text-[10px] font-extrabold hover:opacity-95 transition"
                     >
-                      Ambil →
+                      Withdraw
                     </a>
                   </div>
-                </div>
-
-                <!-- Progress Card -->
-                <div class="bg-white border border-[#E5E5E5] rounded-2xl p-3 space-y-1.5">
-                  <div class="flex justify-between text-[10px] font-extrabold">
-                    <span>Target Hari Ini</span>
-                    <span class="text-[#FF621E]">3/5 (60%)</span>
-                  </div>
-                  <div class="w-full h-2 rounded-full bg-[#F7F7F7] border border-[#E5E5E5] overflow-hidden">
-                    <div class="w-[60%] h-full bg-[#FF621E]"></div>
-                  </div>
-                </div>
-
-                <!-- Dark Wallet Preview -->
-                <div class="bg-[#111111] text-white rounded-2xl p-3.5 flex items-center justify-between">
-                  <div>
-                    <div class="text-[10px] text-white/60">Saldo Aktif</div>
-                    <div class="text-base font-extrabold tabular-nums">Rp 350.000</div>
-                  </div>
-                  <a
-                    href="https://loka-sage-green.vercel.app"
-                    class="px-3 py-1.5 rounded-full bg-[#FF621E] text-white text-[10px] font-extrabold"
-                  >
-                    Withdraw
-                  </a>
                 </div>
               </div>
             </div>
@@ -232,7 +273,7 @@
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-3xl p-6 space-y-2.5">
+          <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-3xl p-6 space-y-2.5 hover:border-[#FF621E]/50 hover:-translate-y-1 transition duration-200">
             <div class="w-10 h-10 rounded-2xl bg-[#111111] text-[#FF621E] flex items-center justify-center font-extrabold">01</div>
             <h3 class="text-lg font-extrabold">Dana Terkunci Transparan</h3>
             <p class="text-sm text-[#525252] leading-relaxed">
@@ -240,7 +281,7 @@
             </p>
           </div>
 
-          <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-3xl p-6 space-y-2.5">
+          <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-3xl p-6 space-y-2.5 hover:border-[#FF621E]/50 hover:-translate-y-1 transition duration-200">
             <div class="w-10 h-10 rounded-2xl bg-[#FF621E] text-white flex items-center justify-center font-extrabold">02</div>
             <h3 class="text-lg font-extrabold">Bukti Kerja Google Drive</h3>
             <p class="text-sm text-[#525252] leading-relaxed">
@@ -248,7 +289,7 @@
             </p>
           </div>
 
-          <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-3xl p-6 space-y-2.5">
+          <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-3xl p-6 space-y-2.5 hover:border-[#FF621E]/50 hover:-translate-y-1 transition duration-200">
             <div class="w-10 h-10 rounded-2xl bg-[#111111] text-[#FF621E] flex items-center justify-center font-extrabold">03</div>
             <h3 class="text-lg font-extrabold">Chat Realtime &amp; Arsip</h3>
             <p class="text-sm text-[#525252] leading-relaxed">
@@ -267,7 +308,7 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white border border-[#E5E5E5] rounded-3xl p-6 space-y-3">
+        <div class="bg-white border border-[#E5E5E5] rounded-3xl p-6 space-y-3 hover:border-[#111111]/40 transition">
           <span class="inline-flex text-xs font-extrabold px-3 py-1 rounded-full bg-[#FF621E]/10 text-[#FF621E]">Langkah 1</span>
           <h3 class="text-lg font-extrabold">Daftar Akun</h3>
           <p class="text-sm text-[#525252] leading-relaxed">
@@ -275,7 +316,7 @@
           </p>
         </div>
 
-        <div class="bg-white border border-[#E5E5E5] rounded-3xl p-6 space-y-3">
+        <div class="bg-white border border-[#E5E5E5] rounded-3xl p-6 space-y-3 hover:border-[#111111]/40 transition">
           <span class="inline-flex text-xs font-extrabold px-3 py-1 rounded-full bg-[#111111] text-white">Langkah 2</span>
           <h3 class="text-lg font-extrabold">Ambil atau Pasang Kerja</h3>
           <p class="text-sm text-[#525252] leading-relaxed">
@@ -283,7 +324,7 @@
           </p>
         </div>
 
-        <div class="bg-white border border-[#E5E5E5] rounded-3xl p-6 space-y-3">
+        <div class="bg-white border border-[#E5E5E5] rounded-3xl p-6 space-y-3 hover:border-[#111111]/40 transition">
           <span class="inline-flex text-xs font-extrabold px-3 py-1 rounded-full bg-[#FF621E]/10 text-[#FF621E]">Langkah 3</span>
           <h3 class="text-lg font-extrabold">Cairkan Saldo</h3>
           <p class="text-sm text-[#525252] leading-relaxed">
@@ -296,7 +337,7 @@
     <!-- Dual Role CTA -->
     <section id="peran" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 md:pb-20">
       <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-[#111111] text-white rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="bg-[#111111] bg-dot-dark text-white rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6 border border-[#262626]">
           <div class="space-y-3">
             <span class="text-xs font-bold uppercase tracking-wider text-[#FF621E]">Pencari Kerja</span>
             <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">Kerja fleksibel, upah langsung masuk saldo.</h3>
@@ -308,7 +349,7 @@
           </div>
           <a
             href="https://loka-sage-green.vercel.app"
-            class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-[#FF621E] text-white text-sm font-extrabold w-fit hover:opacity-95 transition"
+            class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-[#FF621E] text-white text-sm font-extrabold w-fit hover:opacity-95 hover:-translate-y-0.5 transition"
           >
             Daftar sebagai Pekerja →
           </a>
@@ -326,7 +367,7 @@
           </div>
           <a
             href="https://loka-sage-green.vercel.app"
-            class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-[#111111] text-white text-sm font-extrabold w-fit hover:opacity-95 transition"
+            class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-[#111111] text-white text-sm font-extrabold w-fit hover:opacity-90 hover:-translate-y-0.5 transition"
           >
             Daftar sebagai Mitra →
           </a>
@@ -372,7 +413,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-[#111111] text-white py-12">
+  <footer class="bg-[#111111] bg-dot-dark text-white py-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="space-y-2">
         <div class="flex items-center gap-2.5">
