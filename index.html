@@ -3,20 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOKA — Cari Kerja Cepat, Pembayaran Jelas</title>
-  <meta
-    name="description"
-    content="Platform penghubung Pencari Kerja dan Mitra Bisnis dengan sistem kerja fleksibel, verifikasi dokumen aman, bukti kerja Google Drive, dan pembayaran transparan."
-  />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>LOKA — Kerja Harian Lebih Jelas, Cuan Lebih Cepat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -27,7 +21,7 @@
               orange: '#FF621E',
               dark: '#111111',
               bg: '#F7F7F7',
-              line: '#E5E5E5',
+              border: '#E5E5E5',
               muted: '#737373',
             },
           },
@@ -38,68 +32,62 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-color: #f7f7f7;
-      color: #111111;
     }
-
-    /* Pattern dot HANYA untuk section / kartu aksen tertentu */
-    .bg-dot-light {
-      background-image: radial-gradient(#d4d4d4 1.25px, transparent 1.25px);
-      background-size: 20px 20px;
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
     }
-
-    .bg-dot-dark {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1.1px, transparent 1.1px);
-      background-size: 20px 20px;
-    }
-
-    @keyframes floatSoft {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-6px);
-      }
-    }
-
     .animate-float {
-      animation: floatSoft 5s ease-in-out infinite;
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .animate-pulse-dot {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
   </style>
 </head>
-<body class="antialiased bg-[#F7F7F7] text-[#111111] selection:bg-[#FF621E]/20 selection:text-[#111111]">
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-[#F7F7F7]/90 backdrop-blur-md border-b border-[#E5E5E5]">
+<body class="bg-[#F7F7F7] text-[#111111] dark:bg-[#0D0D0E] dark:text-[#F4F4F5] transition-colors duration-200 antialiased">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-40 bg-[#F7F7F7]/90 dark:bg-[#0D0D0E]/90 backdrop-blur-md border-b border-[#E5E5E5] dark:border-[#262629]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-center gap-2.5 shrink-0">
-        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-label="LOKA">
-          <rect width="64" height="64" rx="16" fill="#111111" />
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-label="LOKA" class="shrink-0">
+          <rect width="64" height="64" rx="16" fill="#111111" class="dark:fill-[#1F1F22]" />
           <path d="M16 20l10 8v-8l10 8 12-8v24l-12-8v8l-10-8-10 8z" fill="#FF621E" />
         </svg>
         <div class="leading-none">
-          <span class="block text-lg font-extrabold tracking-tight text-[#111111]">LOKA</span>
-          <span class="block text-[10px] font-semibold text-[#737373]">Lowongan Kerja</span>
+          <span class="block text-base font-extrabold tracking-tight">LOKA</span>
+          <span class="block text-[10px] font-semibold text-[#737373] dark:text-[#A1A1AA] mt-0.5" data-i18n="brandTag">Kerja Harian &amp; Part-Time</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-[#525252]">
-        <a href="#preview" class="hover:text-[#111111] transition">Ekosistem</a>
-        <a href="#peran" class="hover:text-[#111111] transition">Untuk Siapa</a>
-        <a href="#alur" class="hover:text-[#111111] transition">Alur Kerja</a>
-        <a href="#faq" class="hover:text-[#111111] transition">FAQ</a>
+      <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-[#525252] dark:text-[#A1A1AA]">
+        <a href="#keunggulan" class="hover:text-[#111111] dark:hover:text-white transition" data-i18n="navWhy">Keunggulan</a>
+        <a href="#alur" class="hover:text-[#111111] dark:hover:text-white transition" data-i18n="navHow">Cara Kerja</a>
+        <a href="#peran" class="hover:text-[#111111] dark:hover:text-white transition" data-i18n="navRoles">Pekerja &amp; Mitra</a>
+        <a href="#faq" class="hover:text-[#111111] dark:hover:text-white transition" data-i18n="navFaq">FAQ</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <a
-          href="https://loka-sage-seven.vercel.app/"
-          class="hidden sm:inline-flex items-center justify-center px-4 h-10 rounded-full border border-[#E5E5E5] bg-white text-xs font-bold text-[#111111] hover:border-[#111111] transition"
-        >
-          Masuk
-        </a>
-        <a
-          href="https://loka-sage-seven.vercel.app/"
-          class="inline-flex items-center justify-center px-5 h-10 rounded-full bg-[#FF621E] text-white text-xs font-extrabold hover:opacity-95 transition"
-        >
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Language Toggle -->
+        <div class="inline-flex items-center rounded-full border border-[#E5E5E5] dark:border-[#2C2C30] bg-white dark:bg-[#18181B] p-0.5 text-[11px] font-extrabold">
+          <button type="button" id="btnLangID" onclick="setLang('id')" class="px-2.5 py-1 rounded-full bg-[#111111] text-white dark:bg-[#FF621E] transition">ID</button>
+          <button type="button" id="btnLangEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-full text-[#737373] dark:text-[#A1A1AA] transition">EN</button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button type="button" id="themeToggle" onclick="toggleTheme()" aria-label="Ganti Tema" class="w-9 h-9 rounded-full border border-[#E5E5E5] dark:border-[#2C2C30] bg-white dark:bg-[#18181B] flex items-center justify-center text-[#111111] dark:text-[#F4F4F5] hover:border-[#FF621E] transition">
+          <span id="themeIcon" class="text-sm leading-none">☾</span>
+        </button>
+
+        <a href="https://loka-sage-seven.vercel.app/" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center px-4 h-9 rounded-full bg-[#FF621E] text-white text-xs font-extrabold hover:opacity-90 transition" data-i18n="navCta">
           Buka Aplikasi
         </a>
       </div>
@@ -107,136 +95,94 @@
   </header>
 
   <main id="top">
-    <!-- 1. Hero Section (Latar bersih tanpa dot) -->
-    <section class="relative overflow-hidden bg-[#F7F7F7]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-14 md:pt-20 md:pb-20">
-        <div class="grid lg:grid-cols-12 gap-12 items-center">
-          <!-- Left Copy -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5E5E5] text-xs font-bold text-[#111111]">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF621E] opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#FF621E]"></span>
-              </span>
-              Platform Kerja Harian &amp; Part-Time Lokal
-            </div>
-
-            <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.06] text-[#111111]">
-              Cari kerja cepat,<br />
-              <span class="text-[#FF621E]">pembayaran jelas.</span>
-            </h1>
-
-            <p class="text-base sm:text-lg text-[#525252] max-w-xl leading-relaxed">
-              LOKA menghubungkan <strong>Pencari Kerja</strong> dan <strong>Mitra Bisnis</strong> dalam satu aplikasi—dengan dana terkunci yang aman, bukti kerja terverifikasi, dan pencairan transparan.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-3 pt-1">
-              <a
-                href="https://loka-sage-seven.vercel.app/"
-                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FF621E] text-white text-sm font-extrabold hover:opacity-95 hover:-translate-y-0.5 transition shadow-md shadow-[#FF621E]/20"
-              >
-                Buka Aplikasi
-                <span aria-hidden="true">→</span>
-              </a>
-              <a
-                href="#alur"
-                class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white border border-[#E5E5E5] text-[#111111] text-sm font-bold hover:border-[#111111] transition"
-              >
-                Lihat Alur Kerja
-              </a>
-            </div>
-
-            <!-- Trust Strip -->
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 border-t border-[#E5E5E5] text-xs font-bold text-[#525252]">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#FF621E]"></span>
-                Verifikasi dokumen KTP/SIUP
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#FF621E]"></span>
-                Dana terkunci / proses aman
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#FF621E]"></span>
-                Chat aktif setelah approval
-              </span>
-            </div>
+    <!-- HERO -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:pt-20 lg:pb-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] text-xs font-bold text-[#111111] dark:text-[#F4F4F5]">
+            <span class="w-2 h-2 rounded-full bg-[#FF621E] animate-pulse-dot"></span>
+            <span data-i18n="heroBadge">Lowongan harian &amp; part-time di sekitarmu</span>
           </div>
 
-          <!-- Right Mockup Frame (Pattern dot HANYA di dalam frame preview ini) -->
-          <div class="lg:col-span-5 flex justify-center">
-            <div class="w-full max-w-[380px] rounded-[2.25rem] border border-[#E5E5E5] bg-white bg-dot-light p-5 sm:p-6">
-              <div class="animate-float bg-[#111111] rounded-[2.2rem] p-2.5 border border-[#262626] shadow-2xl">
-                <div class="bg-[#F7F7F7] rounded-[1.75rem] overflow-hidden">
-                  <div class="px-5 pt-3.5 pb-2 flex items-center justify-between text-[10px] font-bold text-[#111111]">
-                    <span>09:41</span>
-                    <span class="w-14 h-3.5 bg-[#111111] rounded-full"></span>
-                    <span>5G</span>
-                  </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.08]">
+            <span data-i18n="heroTitle1">Ambil kerja yang cocok,</span><br />
+            <span class="text-[#FF621E]" data-i18n="heroTitle2">hasil langsung jelas.</span>
+          </h1>
 
-                  <div class="px-4 py-2 flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                      <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
-                        <path d="M10 16l13 10V16l13 10 18-10v32L36 38v10L23 38 10 48z" fill="#FF621E" />
-                      </svg>
-                      <div class="leading-tight">
-                        <div class="text-[9px] text-[#737373] font-semibold">Kerja di sekitar</div>
-                        <div class="text-[11px] font-extrabold text-[#111111]">Jakarta Selatan</div>
-                      </div>
-                    </div>
-                    <span class="px-2 py-0.5 rounded-full bg-white border border-[#E5E5E5] text-[9px] font-bold text-[#FF621E]">
-                      Live
-                    </span>
-                  </div>
+          <p class="text-sm sm:text-base text-[#525252] dark:text-[#A1A1AA] max-w-xl leading-relaxed" data-i18n="heroDesc">
+            LOKA membantu kamu menemukan kerja harian dan part-time dari café, restoran, retail, hingga event terdekat. Pilih jadwal yang pas, kerjakan dengan tenang, dan pantau pembayaranmu dalam satu aplikasi.
+          </p>
 
-                  <div class="px-4 pb-4 space-y-2.5">
-                    <div class="bg-[#FF621E] text-white rounded-2xl p-3.5 space-y-2.5">
-                      <div class="flex items-center justify-between text-[9px] font-bold">
-                        <span class="bg-[#111111] px-2 py-0.5 rounded-full">Mulai 2j lagi</span>
-                        <span class="bg-white/25 px-2 py-0.5 rounded-full">2 slot tersisa</span>
-                      </div>
-                      <div>
-                        <div class="text-sm font-extrabold leading-snug">Prasmanan &amp; Waiter Malam</div>
-                        <div class="text-[10px] text-white/90">Dapur Nusantara SCBD • 1,2 km</div>
-                      </div>
-                      <div class="pt-2 border-t border-dashed border-white/35 flex items-end justify-between">
-                        <div>
-                          <div class="text-base font-extrabold tabular-nums">Rp 60.000<span class="text-[9px] font-semibold">/jam</span></div>
-                          <div class="text-[9px] text-white/90">18:00–23:00 • Rp 300.000</div>
-                        </div>
-                        <a
-                          href="https://loka-sage-seven.vercel.app/"
-                          class="px-2.5 py-1 rounded-full bg-[#111111] text-white text-[9px] font-extrabold"
-                        >
-                          Ambil →
-                        </a>
-                      </div>
-                    </div>
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <a href="https://loka-sage-seven.vercel.app/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-[#FF621E] text-white text-sm font-extrabold hover:translate-y-[-1px] transition">
+              <span data-i18n="heroCtaPrimary">Mulai Cari Kerja</span>
+              <span>↗</span>
+            </a>
+            <a href="#alur" class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] text-sm font-bold hover:border-[#111111] dark:hover:border-white transition" data-i18n="heroCtaSecondary">
+              Lihat Cara Kerja
+            </a>
+          </div>
 
-                    <div class="bg-white border border-[#E5E5E5] rounded-2xl p-3 space-y-1.5">
-                      <div class="flex justify-between text-[10px] font-extrabold">
-                        <span>Target Hari Ini</span>
-                        <span class="text-[#FF621E]">3/5 (60%)</span>
-                      </div>
-                      <div class="w-full h-1.5 rounded-full bg-[#F7F7F7] border border-[#E5E5E5] overflow-hidden">
-                        <div class="w-[60%] h-full bg-[#FF621E]"></div>
-                      </div>
-                    </div>
+          <div class="grid grid-cols-3 gap-3 pt-4 max-w-md tabular-nums">
+            <div class="bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] rounded-2xl p-3.5">
+              <p class="text-lg sm:text-xl font-extrabold text-[#111111] dark:text-white">5+</p>
+              <p class="text-[11px] text-[#737373] dark:text-[#A1A1AA]" data-i18n="stat1">Kategori populer</p>
+            </div>
+            <div class="bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] rounded-2xl p-3.5">
+              <p class="text-lg sm:text-xl font-extrabold text-[#FF621E]">100%</p>
+              <p class="text-[11px] text-[#737373] dark:text-[#A1A1AA]" data-i18n="stat2">Alur transparan</p>
+            </div>
+            <div class="bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] rounded-2xl p-3.5">
+              <p class="text-lg sm:text-xl font-extrabold text-[#111111] dark:text-white">24/7</p>
+              <p class="text-[11px] text-[#737373] dark:text-[#A1A1AA]" data-i18n="stat3">Akses dari HP</p>
+            </div>
+          </div>
+        </div>
 
-                    <div class="bg-[#111111] bg-dot-dark text-white rounded-2xl p-3 flex items-center justify-between">
-                      <div>
-                        <div class="text-[9px] text-white/60">Saldo Aktif</div>
-                        <div class="text-sm font-extrabold tabular-nums">Rp 350.000</div>
-                      </div>
-                      <a
-                        href="https://loka-sage-seven.vercel.app/"
-                        class="px-3 py-1 rounded-full bg-[#FF621E] text-white text-[9px] font-extrabold"
-                      >
-                        Withdraw
-                      </a>
-                    </div>
-                  </div>
+        <!-- LIVE MOCKUP PREVIEW -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-sm bg-[#111111] dark:bg-[#18181B] rounded-[36px] p-4 border border-[#262629] animate-float">
+            <div class="bg-[#F7F7F7] dark:bg-[#0F0F11] rounded-[26px] p-4 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] font-semibold text-[#737373] dark:text-[#A1A1AA]" data-i18n="mockLocLabel">Kerja di sekitar</p>
+                  <p class="text-xs font-extrabold text-[#111111] dark:text-white">Jakarta Selatan</p>
                 </div>
+                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#FF621E]/15 text-[#FF621E]" data-i18n="mockLive">Terbuka</span>
+              </div>
+
+              <div class="bg-[#FF621E] text-white rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#111111]" data-i18n="mockStart">Mulai dalam 2j</span>
+                  <span class="text-[10px] font-bold text-white/90" data-i18n="mockSlot">2 slot tersisa</span>
+                </div>
+                <div>
+                  <h3 class="text-base font-extrabold leading-snug" data-i18n="mockJobTitle">Barista &amp; Kasir Sore</h3>
+                  <p class="text-[11px] text-white/90 mt-0.5">Kopi Senja Kemang • 16:00–21:00</p>
+                </div>
+                <div class="flex items-end justify-between pt-2 border-t border-white/30">
+                  <div class="tabular-nums">
+                    <p class="text-lg font-extrabold leading-none">Rp 275.000</p>
+                    <p class="text-[10px] text-white/85 mt-1" data-i18n="mockPerShift">per jadwal kerja</p>
+                  </div>
+                  <a href="https://loka-sage-seven.vercel.app/" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bg-[#111111] text-white text-[11px] font-extrabold" data-i18n="mockTake">Ambil</a>
+                </div>
+              </div>
+
+              <div class="bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] rounded-2xl p-3.5 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-extrabold text-[#111111] dark:text-white" data-i18n="mockJob2Title">Crew Display Weekend</p>
+                  <p class="text-[11px] text-[#737373] dark:text-[#A1A1AA]">Blok M • 13:00–18:00</p>
+                </div>
+                <span class="text-xs font-extrabold tabular-nums text-[#111111] dark:text-white">Rp 225.000</span>
+              </div>
+
+              <div class="bg-[#111111] dark:bg-[#222226] text-white rounded-2xl p-3.5 flex items-center justify-between">
+                <div>
+                  <p class="text-[10px] text-white/60" data-i18n="mockProgress">Target harianmu</p>
+                  <p class="text-xs font-extrabold mt-0.5" data-i18n="mockProgressVal">2 / 5 pekerjaan selesai</p>
+                </div>
+                <span class="text-xs font-extrabold text-[#FF621E] tabular-nums">40%</span>
               </div>
             </div>
           </div>
@@ -244,243 +190,353 @@
       </div>
     </section>
 
-    <!-- 2. Live Preview Strip (Gaya trybuzzer.com — scannable & modular) -->
-    <section id="preview" class="bg-white border-y border-[#E5E5E5] py-14 md:py-16">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div class="space-y-1.5">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#FF621E]">Cuplikan Ekosistem</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Kategori &amp; Kerja Populer</h2>
-          </div>
-          <div class="flex flex-wrap gap-2 text-xs font-bold">
-            <span class="px-3.5 py-1.5 rounded-full bg-[#111111] text-white">Restoran</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-[#F7F7F7] border border-[#E5E5E5] text-[#111111]">Café</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-[#F7F7F7] border border-[#E5E5E5] text-[#111111]">Clothing</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-[#F7F7F7] border border-[#E5E5E5] text-[#111111]">Event</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-[#F7F7F7] border border-[#E5E5E5] text-[#111111]">Retail</span>
-          </div>
+    <!-- KATEGORI STRIP -->
+    <section id="keunggulan" class="border-y border-[#E5E5E5] dark:border-[#262629] bg-white dark:bg-[#141416]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-[#737373] dark:text-[#A1A1AA]" data-i18n="catTitle">Beragam pilihan kerja di dekatmu</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3.5 py-1.5 rounded-full bg-[#F7F7F7] dark:bg-[#1F1F22] border border-[#E5E5E5] dark:border-[#2C2C30] text-xs font-bold">Restoran</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-[#F7F7F7] dark:bg-[#1F1F22] border border-[#E5E5E5] dark:border-[#2C2C30] text-xs font-bold">Café</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-[#F7F7F7] dark:bg-[#1F1F22] border border-[#E5E5E5] dark:border-[#2C2C30] text-xs font-bold">Clothing</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-[#F7F7F7] dark:bg-[#1F1F22] border border-[#E5E5E5] dark:border-[#2C2C30] text-xs font-bold">Event</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-[#F7F7F7] dark:bg-[#1F1F22] border border-[#E5E5E5] dark:border-[#2C2C30] text-xs font-bold">Retail</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALUR KERJA -->
+    <section id="alur" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 lg:py-20 space-y-10">
+      <div class="max-w-xl space-y-2">
+        <p class="text-xs font-extrabold text-[#FF621E] uppercase tracking-wider" data-i18n="howBadge">Simpel &amp; Rapi</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" data-i18n="howTitle">Dari ambil kerja sampai saldo masuk</h2>
+        <p class="text-sm text-[#525252] dark:text-[#A1A1AA]" data-i18n="howDesc">Setiap langkah dirancang supaya pekerja dan pemilik usaha sama-sama merasa aman dan nyaman.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] rounded-3xl p-5 space-y-3 hover:border-[#FF621E] transition">
+          <span class="w-9 h-9 rounded-2xl bg-[#FF621E]/10 text-[#FF621E] font-extrabold text-sm flex items-center justify-center">01</span>
+          <h3 class="text-base font-extrabold" data-i18n="step1Title">Pilih jadwal yang pas</h3>
+          <p class="text-xs text-[#525252] dark:text-[#A1A1AA] leading-relaxed" data-i18n="step1Desc">Cari pekerjaan sesuai lokasi, waktu luang, dan kisaran bayaran yang kamu inginkan.</p>
+        </div>
+        <div class="bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] rounded-3xl p-5 space-y-3 hover:border-[#FF621E] transition">
+          <span class="w-9 h-9 rounded-2xl bg-[#FF621E]/10 text-[#FF621E] font-extrabold text-sm flex items-center justify-center">02</span>
+          <h3 class="text-base font-extrabold" data-i18n="step2Title">Kerjakan &amp; laporkan</h3>
+          <p class="text-xs text-[#525252] dark:text-[#A1A1AA] leading-relaxed" data-i18n="step2Desc">Koordinasi langsung lewat chat setelah disetujui, lalu lampirkan bukti pengerjaan saat selesai.</p>
+        </div>
+        <div class="bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] rounded-3xl p-5 space-y-3 hover:border-[#FF621E] transition">
+          <span class="w-9 h-9 rounded-2xl bg-[#FF621E]/10 text-[#FF621E] font-extrabold text-sm flex items-center justify-center">03</span>
+          <h3 class="text-base font-extrabold" data-i18n="step3Title">Konfirmasi &amp; saldo cair</h3>
+          <p class="text-xs text-[#525252] dark:text-[#A1A1AA] leading-relaxed" data-i18n="step3Desc">Setelah pekerjaan dikonfirmasi Mitra, pembayaran langsung masuk ke saldo aktif akunmu.</p>
+        </div>
+        <div class="bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] rounded-3xl p-5 space-y-3 hover:border-[#FF621E] transition">
+          <span class="w-9 h-9 rounded-2xl bg-[#FF621E]/10 text-[#FF621E] font-extrabold text-sm flex items-center justify-center">04</span>
+          <h3 class="text-base font-extrabold" data-i18n="step4Title">Tarik dengan transparan</h3>
+          <p class="text-xs text-[#525252] dark:text-[#A1A1AA] leading-relaxed" data-i18n="step4Desc">Biaya transparan sesuai ketentuan di aplikasi, lengkap dengan riwayat pencairan yang rapi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUA PERAN UTAMA -->
+    <section id="peran" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 lg:pb-20">
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="bg-[#111111] dark:bg-[#18181B] text-white rounded-3xl p-7 sm:p-8 space-y-5 border border-[#262629]">
+          <span class="inline-block text-[11px] font-extrabold px-3 py-1 rounded-full bg-[#FF621E] text-white" data-i18n="workerTag">Untuk Pencari Kerja</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight" data-i18n="workerTitle">Lebih fleksibel atur waktu, lebih tenang soal bayaran.</h3>
+          <ul class="space-y-2.5 text-sm text-white/80">
+            <li data-i18n="workerP1">• Filter lowongan berdasarkan hari, kategori, dan bayaran.</li>
+            <li data-i18n="workerP2">• Pantau target harian dan riwayat pekerjaan selesai.</li>
+            <li data-i18n="workerP3">• Chat langsung setelah lamaran disetujui Mitra.</li>
+            <li data-i18n="workerP4">• Tarik saldo ke bank atau e-wallet dengan rincian jelas di aplikasi.</li>
+          </ul>
+          <a href="https://loka-sage-seven.vercel.app/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#FF621E] text-white text-xs font-extrabold hover:opacity-90 transition">
+            <span data-i18n="workerCta">Daftar sebagai Pekerja</span> ↗
+          </a>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-4">
-          <a
-            href="https://loka-sage-seven.vercel.app/"
-            class="group bg-[#F7F7F7] border border-[#E5E5E5] rounded-2xl p-5 space-y-3 hover:border-[#111111] transition"
-          >
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-[#FF621E]">• Restoran</span>
-              <span class="text-[#737373] font-semibold">Jakarta Selatan</span>
-            </div>
-            <div>
-              <h3 class="text-base font-extrabold text-[#111111] group-hover:text-[#FF621E] transition">
-                Prasmanan &amp; Waiter Malam
-              </h3>
-              <p class="text-xs text-[#737373] mt-0.5">Dapur Nusantara SCBD • 18:00–23:00</p>
-            </div>
-            <div class="pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs tabular-nums">
-              <span class="font-semibold text-[#525252]">Rp 60.000/jam</span>
-              <span class="font-extrabold text-[#111111]">Rp 300.000 →</span>
-            </div>
-          </a>
-
-          <a
-            href="https://loka-sage-seven.vercel.app/"
-            class="group bg-[#F7F7F7] border border-[#E5E5E5] rounded-2xl p-5 space-y-3 hover:border-[#111111] transition"
-          >
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-[#FF621E]">• Café</span>
-              <span class="text-[#737373] font-semibold">Kemang</span>
-            </div>
-            <div>
-              <h3 class="text-base font-extrabold text-[#111111] group-hover:text-[#FF621E] transition">
-                Barista &amp; Kasir Sore
-              </h3>
-              <p class="text-xs text-[#737373] mt-0.5">Kopi Senja Kemang • 16:00–21:00</p>
-            </div>
-            <div class="pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs tabular-nums">
-              <span class="font-semibold text-[#525252]">Rp 55.000/jam</span>
-              <span class="font-extrabold text-[#111111]">Rp 275.000 →</span>
-            </div>
-          </a>
-
-          <a
-            href="https://loka-sage-seven.vercel.app/"
-            class="group bg-[#F7F7F7] border border-[#E5E5E5] rounded-2xl p-5 space-y-3 hover:border-[#111111] transition"
-          >
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-[#FF621E]">• Clothing</span>
-              <span class="text-[#737373] font-semibold">Blok M</span>
-            </div>
-            <div>
-              <h3 class="text-base font-extrabold text-[#111111] group-hover:text-[#FF621E] transition">
-                Crew Display &amp; Stok Weekend
-              </h3>
-              <p class="text-xs text-[#737373] mt-0.5">Rupa Sandang Blok M • 13:00–18:00</p>
-            </div>
-            <div class="pt-3 border-t border-[#E5E5E5] flex items-center justify-between text-xs tabular-nums">
-              <span class="font-semibold text-[#525252]">Rp 45.000/jam</span>
-              <span class="font-extrabold text-[#111111]">Rp 225.000 →</span>
-            </div>
+        <div class="bg-white dark:bg-[#18181B] text-[#111111] dark:text-white rounded-3xl p-7 sm:p-8 space-y-5 border border-[#E5E5E5] dark:border-[#2C2C30]">
+          <span class="inline-block text-[11px] font-extrabold px-3 py-1 rounded-full bg-[#111111] dark:bg-white text-white dark:text-[#111111]" data-i18n="companyTag">Untuk Mitra Bisnis</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight" data-i18n="companyTitle">Cari tambahan tim saat jam ramai tanpa proses panjang.</h3>
+          <ul class="space-y-2.5 text-sm text-[#525252] dark:text-[#A1A1AA]">
+            <li data-i18n="companyP1">• Pasang kebutuhan kerja dan jumlah slot dalam hitungan menit.</li>
+            <li data-i18n="companyP2">• Pantau siapa yang sedang bertugas dari satu dashboard.</li>
+            <li data-i18n="companyP3">• Cek bukti pengerjaan sebelum menyetujui pembayaran.</li>
+            <li data-i18n="companyP4">• Biaya transparan sesuai ketentuan yang ditampilkan di aplikasi.</li>
+          </ul>
+          <a href="https://loka-sage-seven.vercel.app/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#111111] dark:bg-white text-white dark:text-[#111111] text-xs font-extrabold hover:opacity-90 transition">
+            <span data-i18n="companyCta">Daftar sebagai Mitra</span> ↗
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 3. Dual-Role Breakdown (Pattern dot di kartu gelap saja) -->
-    <section id="peran" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20">
-      <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-[#FF621E]">Dua Peran Satu Aplikasi</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Dirancang untuk Pekerja &amp; Mitra</h2>
+    <!-- FAQ -->
+    <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 pb-20 space-y-6">
+      <div class="text-center space-y-2">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="faqTitle">Pertanyaan yang Sering Ditanyakan</h2>
+        <p class="text-xs sm:text-sm text-[#737373] dark:text-[#A1A1AA]" data-i18n="faqDesc">Hal-hal penting seputar penggunaan LOKA sehari-hari.</p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="bg-[#111111] bg-dot-dark text-white rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6 border border-[#262626]">
-          <div class="space-y-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#FF621E]">Pencari Kerja</span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-              Ambil shift fleksibel, upah langsung masuk saldo.
-            </h3>
-            <ul class="space-y-2 text-sm text-white/80">
-              <li>• Filter lowongan berdasarkan kota, tanggal, &amp; bayaran tertinggi</li>
-              <li>• Progress bar target harian 5 pekerjaan</li>
-              <li>• Kirim bukti kerja Google Drive sebelum pencairan</li>
-              <li>• Withdraw ke bank &amp; e-wallet (min. Rp 10.000, potongan 3%)</li>
-            </ul>
-          </div>
-          <a
-            href="https://loka-sage-seven.vercel.app/"
-            class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-[#FF621E] text-white text-sm font-extrabold w-fit hover:opacity-95 transition"
-          >
-            Daftar sebagai Pekerja →
-          </a>
-        </div>
-
-        <div class="bg-white border border-[#E5E5E5] rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6">
-          <div class="space-y-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#FF621E]">Mitra Bisnis</span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold leading-tight text-[#111111]">
-              Pasang kerja, pantau kru, approve dari satu dashboard.
-            </h3>
-            <ul class="space-y-2 text-sm text-[#525252]">
-              <li>• Deposit saldo praktis (min. Rp 500, biaya layanan +1,5%)</li>
-              <li>• Refund sisa slot otomatis jika lowongan ditutup</li>
-              <li>• Cek tautan bukti Google Drive sebelum menyetujui bayaran</li>
-              <li>• Withdraw saldo mitra lebih ringan (potongan 1,5%)</li>
-            </ul>
-          </div>
-          <a
-            href="https://loka-sage-seven.vercel.app/"
-            class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-[#111111] text-white text-sm font-extrabold w-fit hover:opacity-90 transition"
-          >
-            Daftar sebagai Mitra →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Alur Transaksi & Keamanan (Latar putih bersih) -->
-    <section id="alur" class="bg-white border-y border-[#E5E5E5] py-16 md:py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-        <div class="max-w-2xl space-y-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-[#FF621E]">Alur Transaksi &amp; Keamanan</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">4 Langkah Aman dari Awal sampai Cair</h2>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-3xl p-5 space-y-2.5">
-            <div class="w-9 h-9 rounded-2xl bg-[#111111] text-[#FF621E] flex items-center justify-center text-xs font-extrabold">01</div>
-            <h3 class="text-base font-extrabold">Apply / Booking</h3>
-            <p class="text-xs text-[#525252] leading-relaxed">
-              Pekerja memilih lowongan terbuka; dana pekerjaan sudah dikunci di Saldo Proses Mitra.
-            </p>
-          </div>
-
-          <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-3xl p-5 space-y-2.5">
-            <div class="w-9 h-9 rounded-2xl bg-[#FF621E] text-white flex items-center justify-center text-xs font-extrabold">02</div>
-            <h3 class="text-base font-extrabold">Kerja &amp; Bukti Drive</h3>
-            <p class="text-xs text-[#525252] leading-relaxed">
-              Setelah tugas selesai, pekerja wajib mengirimkan tautan Google Drive sebagai bukti pengerjaan.
-            </p>
-          </div>
-
-          <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-3xl p-5 space-y-2.5">
-            <div class="w-9 h-9 rounded-2xl bg-[#111111] text-[#FF621E] flex items-center justify-center text-xs font-extrabold">03</div>
-            <h3 class="text-base font-extrabold">Approval Mitra</h3>
-            <p class="text-xs text-[#525252] leading-relaxed">
-              Mitra memeriksa bukti pengerjaan langsung dari dashboard monitoring sebelum menyetujui.
-            </p>
-          </div>
-
-          <div class="bg-[#F7F7F7] border border-[#E5E5E5] rounded-3xl p-5 space-y-2.5">
-            <div class="w-9 h-9 rounded-2xl bg-[#FF621E] text-white flex items-center justify-center text-xs font-extrabold">04</div>
-            <h3 class="text-base font-extrabold">Saldo Cair &amp; Arsip</h3>
-            <p class="text-xs text-[#525252] leading-relaxed">
-              Dana masuk ke Saldo Aktif pekerja, chat otomatis diarsipkan, dan withdraw disertai bukti transfer admin.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. FAQ Accordion -->
-    <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 py-16 md:py-20 space-y-6">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-center">Pertanyaan Umum</h2>
       <div class="space-y-3">
-        <details class="group bg-white border border-[#E5E5E5] rounded-2xl p-4" open>
-          <summary class="font-extrabold text-sm cursor-pointer list-none flex justify-between items-center">
-            Apakah dokumen verifikasi KTP/SIUP aman?
-            <span class="text-[#FF621E] font-extrabold">+</span>
+        <details class="group bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] rounded-2xl p-5" open>
+          <summary class="cursor-pointer font-extrabold text-sm flex items-center justify-between list-none">
+            <span data-i18n="faq1Q">Apakah ada biaya saat menggunakan LOKA?</span>
+            <span class="text-[#FF621E] text-lg leading-none">+</span>
           </summary>
-          <p class="text-xs text-[#525252] mt-2 leading-relaxed">
-            Aman. Dokumen verifikasi hanya digunakan saat admin memeriksa pengajuan badge dan langsung dihapus otomatis setelah disetujui maupun ditolak.
+          <p class="text-xs sm:text-sm text-[#525252] dark:text-[#A1A1AA] mt-3 leading-relaxed" data-i18n="faq1A">
+            Semua rincian biaya layanan bersifat transparan dan langsung ditampilkan sebelum kamu mengirim pengajuan deposit maupun penarikan saldo di dalam aplikasi.
           </p>
         </details>
-        <details class="group bg-white border border-[#E5E5E5] rounded-2xl p-4">
-          <summary class="font-extrabold text-sm cursor-pointer list-none flex justify-between items-center">
-            Berapa biaya layanan deposit dan withdraw?
-            <span class="text-[#FF621E] font-extrabold">+</span>
+
+        <details class="group bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] rounded-2xl p-5">
+          <summary class="cursor-pointer font-extrabold text-sm flex items-center justify-between list-none">
+            <span data-i18n="faq2Q">Bagaimana cara mulai mencari kerja di LOKA?</span>
+            <span class="text-[#FF621E] text-lg leading-none">+</span>
           </summary>
-          <p class="text-xs text-[#525252] mt-2 leading-relaxed">
-            Deposit Mitra Bisnis dikenakan biaya layanan +1,5% (min. Rp 500). Withdraw Pekerja dikenakan potongan 3% (min. Rp 10.000), dan withdraw Mitra 1,5%.
+          <p class="text-xs sm:text-sm text-[#525252] dark:text-[#A1A1AA] mt-3 leading-relaxed" data-i18n="faq2A">
+            Cukup buka aplikasi LOKA, buat akun sebagai Pencari Kerja, pilih lowongan yang sesuai jadwalmu, dan ambil posisi yang tersedia.
           </p>
         </details>
-        <details class="group bg-white border border-[#E5E5E5] rounded-2xl p-4">
-          <summary class="font-extrabold text-sm cursor-pointer list-none flex justify-between items-center">
-            Kapan fitur chat dapat digunakan?
-            <span class="text-[#FF621E] font-extrabold">+</span>
+
+        <details class="group bg-white dark:bg-[#18181B] border border-[#E5E5E5] dark:border-[#2C2C30] rounded-2xl p-5">
+          <summary class="cursor-pointer font-extrabold text-sm flex items-center justify-between list-none">
+            <span data-i18n="faq3Q">Kapan saya bisa mulai chat dengan Mitra?</span>
+            <span class="text-[#FF621E] text-lg leading-none">+</span>
           </summary>
-          <p class="text-xs text-[#525252] mt-2 leading-relaxed">
-            Chat realtime terbuka setelah pengajuan disetujui oleh Mitra Bisnis. Setelah tugas selesai dan dana masuk ke saldo pekerja, percakapan akan diarsipkan otomatis.
+          <p class="text-xs sm:text-sm text-[#525252] dark:text-[#A1A1AA] mt-3 leading-relaxed" data-i18n="faq3A">
+            Fitur chat otomatis terbuka setelah pengajuanmu disetujui Mitra, sehingga koordinasi tetap rapi dan aman untuk kedua belah pihak.
           </p>
         </details>
       </div>
     </section>
   </main>
 
-  <!-- 6. Footer (Pattern dot halus di section gelap) -->
-  <footer class="bg-[#111111] bg-dot-dark text-white py-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="space-y-2">
+  <!-- FOOTER (BERSIH, PROFESIONAL, TANPA PATTERN DOT) -->
+  <footer class="bg-white dark:bg-[#141416] border-t border-[#E5E5E5] dark:border-[#262629]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
+      <div class="space-y-3 sm:col-span-2 lg:col-span-2">
         <div class="flex items-center gap-2.5">
-          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
-            <path d="M10 16l13 10V16l13 10 18-10v32L36 38v10L23 38 10 48z" fill="#FF621E" />
+          <svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-label="LOKA">
+            <rect width="64" height="64" rx="16" fill="#111111" class="dark:fill-[#222226]" />
+            <path d="M16 20l10 8v-8l10 8 12-8v24l-12-8v8l-10-8-10 8z" fill="#FF621E" />
           </svg>
-          <span class="text-lg font-extrabold tracking-tight">LOKA</span>
+          <span class="text-base font-extrabold tracking-tight">LOKA</span>
         </div>
-        <p class="text-xs text-white/60">© 2026 LOKA — Lowongan Kerja Fleksibel Indonesia.</p>
+        <p class="text-[#525252] dark:text-[#A1A1AA] max-w-sm leading-relaxed" data-i18n="footerDesc">
+          Platform kerja harian dan part-time yang menghubungkan pencari kerja dengan mitra usaha secara rapi, fleksibel, dan transparan.
+        </p>
       </div>
-      <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
-        <a href="#preview" class="text-white/75 hover:text-white transition">Ekosistem</a>
-        <a href="#peran" class="text-white/75 hover:text-white transition">Peran</a>
-        <a href="#alur" class="text-white/75 hover:text-white transition">Alur</a>
-        <a href="#faq" class="text-white/75 hover:text-white transition">FAQ</a>
-        <a
-          href="https://loka-sage-seven.vercel.app/"
-          class="px-5 py-2.5 rounded-full bg-[#FF621E] text-white font-extrabold hover:opacity-95 transition"
-        >
-          Masuk ke Aplikasi LOKA
-        </a>
+
+      <div class="space-y-2.5">
+        <p class="font-extrabold text-[#111111] dark:text-white uppercase tracking-wider text-[11px]" data-i18n="footerNavTitle">Navigasi</p>
+        <ul class="space-y-2 text-[#525252] dark:text-[#A1A1AA]">
+          <li><a href="#keunggulan" class="hover:text-[#FF621E] transition" data-i18n="navWhy">Keunggulan</a></li>
+          <li><a href="#alur" class="hover:text-[#FF621E] transition" data-i18n="navHow">Cara Kerja</a></li>
+          <li><a href="#peran" class="hover:text-[#FF621E] transition" data-i18n="navRoles">Pekerja &amp; Mitra</a></li>
+          <li><a href="#faq" class="hover:text-[#FF621E] transition" data-i18n="navFaq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="space-y-2.5">
+        <p class="font-extrabold text-[#111111] dark:text-white uppercase tracking-wider text-[11px]" data-i18n="footerAppTitle">Aplikasi</p>
+        <ul class="space-y-2 text-[#525252] dark:text-[#A1A1AA]">
+          <li><a href="https://loka-sage-seven.vercel.app/" target="_blank" rel="noopener" class="hover:text-[#FF621E] transition" data-i18n="footerOpenApp">Buka LOKA App</a></li>
+          <li><a href="https://loka-sage-seven.vercel.app/" target="_blank" rel="noopener" class="hover:text-[#FF621E] transition" data-i18n="footerWorker">Masuk Pencari Kerja</a></li>
+          <li><a href="https://loka-sage-seven.vercel.app/" target="_blank" rel="noopener" class="hover:text-[#FF621E] transition" data-i18n="footerCompany">Masuk Mitra Bisnis</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-[#E5E5E5] dark:border-[#262629]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#737373] dark:text-[#A1A1AA]">
+        <p>© 2026 LOKA. <span data-i18n="footerRights">Hak cipta dilindungi.</span></p>
+        <p data-i18n="footerNote">Biaya &amp; ketentuan mengikuti informasi resmi di dalam aplikasi LOKA.</p>
       </div>
     </div>
   </footer>
+
+  <script>
+    const translations = {
+      id: {
+        brandTag: 'Kerja Harian & Part-Time',
+        navWhy: 'Keunggulan',
+        navHow: 'Cara Kerja',
+        navRoles: 'Pekerja & Mitra',
+        navFaq: 'FAQ',
+        navCta: 'Buka Aplikasi',
+        heroBadge: 'Lowongan harian & part-time di sekitarmu',
+        heroTitle1: 'Ambil kerja yang cocok,',
+        heroTitle2: 'hasil langsung jelas.',
+        heroDesc: 'LOKA membantu kamu menemukan kerja harian dan part-time dari café, restoran, retail, hingga event terdekat. Pilih jadwal yang pas, kerjakan dengan tenang, dan pantau pembayaranmu dalam satu aplikasi.',
+        heroCtaPrimary: 'Mulai Cari Kerja',
+        heroCtaSecondary: 'Lihat Cara Kerja',
+        stat1: 'Kategori populer',
+        stat2: 'Alur transparan',
+        stat3: 'Akses dari HP',
+        mockLocLabel: 'Kerja di sekitar',
+        mockLive: 'Terbuka',
+        mockStart: 'Mulai dalam 2j',
+        mockSlot: '2 slot tersisa',
+        mockJobTitle: 'Barista & Kasir Sore',
+        mockPerShift: 'per jadwal kerja',
+        mockTake: 'Ambil',
+        mockJob2Title: 'Crew Display Weekend',
+        mockProgress: 'Target harianmu',
+        mockProgressVal: '2 / 5 pekerjaan selesai',
+        catTitle: 'Beragam pilihan kerja di dekatmu',
+        howBadge: 'Simpel & Rapi',
+        howTitle: 'Dari ambil kerja sampai saldo masuk',
+        howDesc: 'Setiap langkah dirancang supaya pekerja dan pemilik usaha sama-sama merasa aman dan nyaman.',
+        step1Title: 'Pilih jadwal yang pas',
+        step1Desc: 'Cari pekerjaan sesuai lokasi, waktu luang, dan kisaran bayaran yang kamu inginkan.',
+        step2Title: 'Kerjakan & laporkan',
+        step2Desc: 'Koordinasi langsung lewat chat setelah disetujui, lalu lampirkan bukti pengerjaan saat selesai.',
+        step3Title: 'Konfirmasi & saldo cair',
+        step3Desc: 'Setelah pekerjaan dikonfirmasi Mitra, pembayaran langsung masuk ke saldo aktif akunmu.',
+        step4Title: 'Tarik dengan transparan',
+        step4Desc: 'Biaya transparan sesuai ketentuan di aplikasi, lengkap dengan riwayat pencairan yang rapi.',
+        workerTag: 'Untuk Pencari Kerja',
+        workerTitle: 'Lebih fleksibel atur waktu, lebih tenang soal bayaran.',
+        workerP1: '• Filter lowongan berdasarkan hari, kategori, dan bayaran.',
+        workerP2: '• Pantau target harian dan riwayat pekerjaan selesai.',
+        workerP3: '• Chat langsung setelah lamaran disetujui Mitra.',
+        workerP4: '• Tarik saldo ke bank atau e-wallet dengan rincian jelas di aplikasi.',
+        workerCta: 'Daftar sebagai Pekerja',
+        companyTag: 'Untuk Mitra Bisnis',
+        companyTitle: 'Cari tambahan tim saat jam ramai tanpa proses panjang.',
+        companyP1: '• Pasang kebutuhan kerja dan jumlah slot dalam hitungan menit.',
+        companyP2: '• Pantau siapa yang sedang bertugas dari satu dashboard.',
+        companyP3: '• Cek bukti pengerjaan sebelum menyetujui pembayaran.',
+        companyP4: '• Biaya transparan sesuai ketentuan yang ditampilkan di aplikasi.',
+        companyCta: 'Daftar sebagai Mitra',
+        faqTitle: 'Pertanyaan yang Sering Ditanyakan',
+        faqDesc: 'Hal-hal penting seputar penggunaan LOKA sehari-hari.',
+        faq1Q: 'Apakah ada biaya saat menggunakan LOKA?',
+        faq1A: 'Semua rincian biaya layanan bersifat transparan dan langsung ditampilkan sebelum kamu mengirim pengajuan deposit maupun penarikan saldo di dalam aplikasi.',
+        faq2Q: 'Bagaimana cara mulai mencari kerja di LOKA?',
+        faq2A: 'Cukup buka aplikasi LOKA, buat akun sebagai Pencari Kerja, pilih lowongan yang sesuai jadwalmu, dan ambil posisi yang tersedia.',
+        faq3Q: 'Kapan saya bisa mulai chat dengan Mitra?',
+        faq3A: 'Fitur chat otomatis terbuka setelah pengajuanmu disetujui Mitra, sehingga koordinasi tetap rapi dan aman untuk kedua belah pihak.',
+        footerDesc: 'Platform kerja harian dan part-time yang menghubungkan pencari kerja dengan mitra usaha secara rapi, fleksibel, dan transparan.',
+        footerNavTitle: 'Navigasi',
+        footerAppTitle: 'Aplikasi',
+        footerOpenApp: 'Buka LOKA App',
+        footerWorker: 'Masuk Pencari Kerja',
+        footerCompany: 'Masuk Mitra Bisnis',
+        footerRights: 'Hak cipta dilindungi.',
+        footerNote: 'Biaya & ketentuan mengikuti informasi resmi di dalam aplikasi LOKA.',
+      },
+      en: {
+        brandTag: 'Daily & Part-Time Work',
+        navWhy: 'Highlights',
+        navHow: 'How It Works',
+        navRoles: 'Workers & Partners',
+        navFaq: 'FAQ',
+        navCta: 'Open App',
+        heroBadge: 'Daily & part-time jobs near you',
+        heroTitle1: 'Pick shifts that fit,',
+        heroTitle2: 'get paid clearly.',
+        heroDesc: 'LOKA helps you find daily and part-time jobs at nearby cafés, restaurants, retail stores, and events. Choose a schedule that works for you and track every payout in one place.',
+        heroCtaPrimary: 'Start Finding Work',
+        heroCtaSecondary: 'See How It Works',
+        stat1: 'Popular categories',
+        stat2: 'Clear workflow',
+        stat3: 'Mobile ready',
+        mockLocLabel: 'Work around',
+        mockLive: 'Open',
+        mockStart: 'Starts in 2h',
+        mockSlot: '2 spots left',
+        mockJobTitle: 'Afternoon Barista & Cashier',
+        mockPerShift: 'per shift',
+        mockTake: 'Book',
+        mockJob2Title: 'Weekend Display Crew',
+        mockProgress: 'Daily target',
+        mockProgressVal: '2 / 5 jobs completed',
+        catTitle: 'Flexible job options around you',
+        howBadge: 'Simple & Organized',
+        howTitle: 'From booking a shift to getting paid',
+        howDesc: 'Every step is built so both workers and business partners feel safe and supported.',
+        step1Title: 'Pick your schedule',
+        step1Desc: 'Browse jobs by location, free time, and pay rate that match your needs.',
+        step2Title: 'Work & submit proof',
+        step2Desc: 'Coordinate via chat once approved, then attach your proof of work when done.',
+        step3Title: 'Approve & receive balance',
+        step3Desc: 'Once confirmed by the partner, your payment moves straight into your active balance.',
+        step4Title: 'Withdraw transparently',
+        step4Desc: 'Transparent fees following the terms shown inside the app, with neat payout history.',
+        workerTag: 'For Job Seekers',
+        workerTitle: 'More flexible hours, less worry about getting paid.',
+        workerP1: '• Filter openings by day, category, and pay rate.',
+        workerP2: '• Track your daily target and completed job history.',
+        workerP3: '• Chat directly once your application is approved.',
+        workerP4: '• Withdraw to bank or e-wallet with clear breakdowns in the app.',
+        workerCta: 'Join as a Worker',
+        companyTag: 'For Business Partners',
+        companyTitle: 'Add extra hands during peak hours without the hassle.',
+        companyP1: '• Post job needs and available slots in minutes.',
+        companyP2: '• See who is currently on duty from one dashboard.',
+        companyP3: '• Review proof of work before approving payment.',
+        companyP4: '• Transparent fees according to the terms displayed inside the app.',
+        companyCta: 'Join as a Partner',
+        faqTitle: 'Frequently Asked Questions',
+        faqDesc: 'Key things to know about using LOKA.',
+        faq1Q: 'Are there any fees when using LOKA?',
+        faq1A: 'All service fee details are transparent and clearly displayed before you submit any deposit or withdrawal request inside the app.',
+        faq2Q: 'How do I start finding work on LOKA?',
+        faq2A: 'Open the LOKA app, create a Job Seeker account, pick an opening that fits your schedule, and book your spot.',
+        faq3Q: 'When can I start chatting with a Partner?',
+        faq3A: 'Chat unlocks automatically once your application is approved by the partner, keeping communication safe and tidy for both sides.',
+        footerDesc: 'A daily and part-time work platform connecting job seekers and business partners in a clean, flexible, and transparent way.',
+        footerNavTitle: 'Navigation',
+        footerAppTitle: 'App',
+        footerOpenApp: 'Open LOKA App',
+        footerWorker: 'Job Seeker Login',
+        footerCompany: 'Partner Login',
+        footerRights: 'All rights reserved.',
+        footerNote: 'Fees & terms follow the official information inside the LOKA app.',
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      localStorage.setItem('loka_lang', lang);
+      const dict = translations[lang] || translations.id;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const idBtn = document.getElementById('btnLangID');
+      const enBtn = document.getElementById('btnLangEN');
+      if (lang === 'id') {
+        idBtn.className = 'px-2.5 py-1 rounded-full bg-[#111111] text-white dark:bg-[#FF621E] transition';
+        enBtn.className = 'px-2.5 py-1 rounded-full text-[#737373] dark:text-[#A1A1AA] transition';
+      } else {
+        enBtn.className = 'px-2.5 py-1 rounded-full bg-[#111111] text-white dark:bg-[#FF621E] transition';
+        idBtn.className = 'px-2.5 py-1 rounded-full text-[#737373] dark:text-[#A1A1AA] transition';
+      }
+    }
+
+    function applyTheme(mode) {
+      const icon = document.getElementById('themeIcon');
+      if (mode === 'dark') {
+        document.documentElement.classList.add('dark');
+        icon.textContent = '☀';
+      } else {
+        document.documentElement.classList.remove('dark');
+        icon.textContent = '☾';
+      }
+      localStorage.setItem('loka_theme', mode);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    // Init saved preferences
+    const savedTheme = localStorage.getItem('loka_theme') || 'light';
+    const savedLang = localStorage.getItem('loka_lang') || 'id';
+    applyTheme(savedTheme);
+    setLang(savedLang);
+  </script>
 </body>
 </html>
